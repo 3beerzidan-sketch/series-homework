@@ -11,7 +11,10 @@ return undefined;
 };
 
 export const addEpisodeToFirstSeason = (show, episode) => {
-  const firstSeason = show.seasons[0];
-  firstSeason.episodes.push(episode);
-  return { ...show };
+  const updatedSeason = show.seasons.map((season,index) =>
+    index ===0
+  ?{... season, episodes:[...season.episodes, episode]}
+  :season
+);
+  return { ...show, seasons: updatedSeason };
 };
